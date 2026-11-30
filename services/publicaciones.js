@@ -241,10 +241,7 @@ export async function buscarPublicacionesConCache(
     reportarFalloConexion();
 
     const guardada = await obtenerUltimosResultadosBusqueda();
-    // Descarta publicaciones de ejemplo que pudieron guardarse con versiones anteriores
-    const resultados = Array.isArray(guardada?.resultados)
-      ? guardada.resultados.filter((item) => !String(item?.id).startsWith('demo-'))
-      : [];
+    const resultados = Array.isArray(guardada?.resultados) ? guardada.resultados : [];
 
     if (resultados.length > 0) {
       return {
