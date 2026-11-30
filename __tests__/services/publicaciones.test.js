@@ -163,17 +163,17 @@ describe('buscarPublicacionesConCache', () => {
     expect(resultado.sinResultadosPrevios).toBe(true);
   });
 
-  test('sin red descarta las publicaciones de ejemplo guardadas por versiones anteriores', async () => {
+  test('sin red conserva todos los resultados guardados, incluidos los del seed (ids demo-)', async () => {
     const get = jest.spyOn(api, 'get');
     get.mockResolvedValueOnce({
-      data: { items: [publicacion('demo-1'), publicacion(7)], total: 2 },
+      data: { items: [publicacion('demo-1-1-encontrado-0'), publicacion(7)], total: 2 },
     });
     await buscarPublicacionesConCache(FILTROS);
 
     get.mockRejectedValueOnce(errorRed());
     const resultado = await buscarPublicacionesConCache(FILTROS);
 
-    expect(resultado.items.map((i) => i.id)).toEqual([7]);
+    expect(resultado.items.map((i) => i.id)).toEqual(['demo-1-1-encontrado-0', 7]);
   });
 
   test('solo la primera página actualiza la caché de la última búsqueda', async () => {
